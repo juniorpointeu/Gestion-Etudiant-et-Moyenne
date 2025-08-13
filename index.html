@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Gestion des Étudiants</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Système de Gestion des Étudiants</h1>
+    </header>
+
+    <!-- SECTION GESTION DES ÉTUDIANTS -->
+    <section id="gestion-etudiants">
+        <h2>Gestion des Étudiants</h2>
+        
+        <!-- Formulaire d'ajout -->
+        <form id="form-ajout-etudiant">
+            <label for="nom">Nom:</label>
+            <input type="text" id="nom" name="nom" required>
+
+            <label for="prenom">Prénom:</label>
+            <input type="text" id="prenom" name="prenom" required>
+
+            <label for="numero">N° Étudiant:</label>
+            <input type="text" id="numero" name="numero" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <button type="submit">Ajouter Étudiant</button>
+        </form>
+
+        <input type="text" id="recherche-etudiant" placeholder="Rechercher un étudiant..." />
+        
+        <!-- Tableau des étudiants -->
+        <table id="table-etudiants">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>N° Étudiant</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Les étudiants s'afficheront ici -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- SECTION SAISIE DES NOTES -->
+    <section id="saisie-notes">
+        <h2>Saisie des Notes</h2>
+        
+        <!-- Sélecteur d'étudiant -->
+        <label for="select-etudiant">Sélectionner un étudiant:</label>
+        <select id="select-etudiant" required>
+            <option value="">-- Choisir --</option>
+        </select>
+
+        <!-- Champs de saisie des notes -->
+        <div class="notes-container">
+            <label>Analyse et Conception (coef 3):</label>
+            <input type="number" id="note-analyse" min="0" max="20" required>
+
+            <label>Programmation Orientée Objet (coef 2):</label>
+            <input type="number" id="note-poo" min="0" max="20" required>
+
+            <label>Base de Données (coef 2):</label>
+            <input type="number" id="note-bdd" min="0" max="20" required>
+
+            <label>Gestion de Projet (coef 2):</label>
+            <input type="number" id="note-gp" min="0" max="20" required>
+
+            <label>Tests et Qualité Logicielle (coef 1):</label>
+            <input type="number" id="note-tql" min="0" max="20" required>
+        </div>
+
+        <button id="btn-enregistrer-notes">Enregistrer Notes</button>
+    </section>
+
+    <!-- SECTION CALCUL DES MOYENNES -->
+    <section id="resultats-moyennes">
+        <h2>Résultats des Moyennes</h2>
+        <button id="btn-calculer-moyennes">Calculer Moyennes</button>
+        <button id="btn-export-csv">Exporter en CSV</button>
+        <table id="table-moyennes">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Moyenne</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Les résultats s'afficheront ici -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Conteneur pour les notifications -->
+    <div id="toast-container"></div>
+
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
